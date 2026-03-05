@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Eightfold</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS resets and base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F2F5;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100%;
+        }
+
+        .left-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #1E81B0 0%, #764BA2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: #2FC1C1;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            color: #216B92;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4A4A4A;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .forgot-password {
+            text-align: right;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #216B92;
+            text-decoration: none;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 14px;
+            background-color: #216B92;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-signin:hover {
+            background-color: #1a5675;
+        }
+
+        .sso-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        /* Right panel styles */
+        .right-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-join {
+            background: white;
+            color: #216B92;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        /* Topographic pattern simulation */
+        .pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M44.7,-76.4C58.3,-69.2,70.1,-59.1,77.9,-46.5C85.7,-33.9,89.5,-18.9,89.3,-3.8C89.1,11.3,84.9,26.6,77.7,40.1C70.5,53.6,60.3,65.3,47.8,73.1C35.3,80.9,20.5,84.8,5.1,83.9C-10.3,83.1,-25.1,77.4,-38.3,69.5C-51.5,61.6,-63.1,51.4,-71.3,38.8C-79.5,26.2,-84.3,11.1,-83.8,-3.8C-83.3,-18.7,-77.5,-33.4,-68.8,-46.1C-60.1,-58.8,-48.5,-69.5,-35.1,-76.8C-21.7,-84.1,-6.6,-88,8.2,-86.6C23,-85.2,31.1,-83.6,44.7,-76.4Z" transform="translate(100 100)" fill="white"/></svg>');
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="login-card">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4ZM16 24C11.5817 24 8 20.4183 8 16C8 11.5817 11.5817 8 16 8C20.4183 8 24 11.5817 24 16C24 20.4183 20.4183 24 16 24Z"
+                            fill="#2FC1C1" />
+                        <path
+                            d="M16 12C13.7909 12 12 13.7909 12 16C12 18.2091 13.7909 20 16 20C18.2091 20 20 18.2091 20 16C20 13.7909 18.2091 12 16 12Z"
+                            fill="#216B92" />
+                    </svg>
+                    <span class="logo-text">eightfold.ai</span>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <div class="input-wrapper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="position: absolute; left: 12px; top: 12px; color: #666;">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <input type="email" id="email" placeholder="Enter your Email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="position: absolute; left: 12px; top: 12px; color: #666;">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input type="password" id="password" placeholder="Enter your Password" required>
+                        </div>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-signin">Sign In</button>
+                    <a href="#" class="sso-link">Sign-in Using SSO</a>
+                </form>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="pattern"></div>
+            <div class="right-content">
+                <div style="margin-bottom: 20px; font-size: 14px; opacity: 0.8;">eightfold.ai | COMMUNITY</div>
+                <h1>One place.<br>Every resource.</h1>
+                <ul class="features">
+                    <li class="feature-item">
+                        <div class="feature-icon">?</div>
+                        <span>Ask questions, get answers</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">📄</div>
+                        <span>FAQ and resource documents</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">💡</div>
+                        <span>Submit product ideas</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">▶️</div>
+                        <span>Attend webinars and training</span>
+                    </li>
+                </ul>
+                <button class="btn-join">Join today</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
